@@ -9,7 +9,8 @@ import Map, {
 import type { MapRef, MarkerEvent, MapLayerMouseEvent, ErrorEvent as MapErrorEvent, StyleSpecification } from "react-map-gl/maplibre";
 import type { FilterSpecification, SkySpecification } from "maplibre-gl";
 import type { FeatureCollection, Point, Polygon } from "geojson";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import React, { useEffect, useLayoutEffect, useRef, memo, useState, useCallback, useMemo } from "react";
 import type { TrackedShip } from "../types/ais";
@@ -55,6 +56,10 @@ import {
   ListBulletIcon,
   PaperAirplaneIcon,
 } from "@heroicons/react/20/solid";
+
+// MapLibre 6 looks for its worker next to its own module, which isn't there
+// once Vite has bundled it; point it at the copy Vite serves instead.
+maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
 const HIDE_CLASS_B_KEY = "hideClassB";
 
