@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type React from "react";
 import { createPortal } from "react-dom";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 import { useMap } from "react-map-gl/maplibre";
 import { motionAt, motionSettled, startMotion, type Motion, type MotionFix } from "../utils/motion";
 

@@ -9,7 +9,7 @@ import Map, {
 import type { MapRef, MarkerEvent, MapLayerMouseEvent, ErrorEvent as MapErrorEvent, StyleSpecification } from "react-map-gl/maplibre";
 import type { FilterSpecification, SkySpecification } from "maplibre-gl";
 import type { FeatureCollection, Point, Polygon } from "geojson";
-import maplibregl from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import React, { useEffect, useLayoutEffect, useRef, memo, useState, useCallback, useMemo } from "react";
 import type { TrackedShip } from "../types/ais";
